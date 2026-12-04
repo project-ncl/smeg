@@ -29,12 +29,11 @@ updates:
     # a compromised new version
     cooldown:
       default-days: 7
-      # Exclude our own repos from cooldown
-      # https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference#cooldown-
+      # Exclude our own repos from cooldown (match org.group:xyz and org.group.subgroup:xyz)
       exclude:
         - "org.jboss.da:*"
-        - "org.jboss.pnc*:*"        # match org.jboss.pnc:xyz and org.jboss.pnc.group:xyz
-        - "org.commonjava*:*"       # match org.commonjava:xyz and org.commonjava.group:xyz
+        - "org.jboss.pnc*:*"
+        - "org.commonjava*:*"
     ignore:
       # sbt 1.x plugins must be built with Scala 2.12: only accept 2.12.x patch releases
       - dependency-name: "org.scala-lang:scala-library"
@@ -42,22 +41,22 @@ updates:
       # this is an sbt 1.x plugin (Scala 2.12): sbt 2.x requires Scala 3, so only accept sbt 1.x updates
       - dependency-name: "org.scala-sbt:sbt"
         update-types: ["version-update:semver-major"]
-  # - package-ecosystem: "maven"
-  #   directory: "/" # Location of package manifests
-  #   schedule:
-  #     interval: "weekly"
-  #   # wait after a new release till we create a PR, to reduce risk of pulling
-  #   # a compromised new version
-  #   cooldown:
-  #     default-days: 7
-  #     # Exclude our own repos from cooldown
-  #     # https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference#cooldown-
-  #     exclude:
-  #       - "org.jboss.da:*"
-  #       - "org.jboss.pnc*:*"        # match org.jboss.pnc:xyz and org.jboss.pnc.group:xyz
-  #       - "org.commonjava*:*"       # match org.commonjava:xyz and org.commonjava.group:xyz
-
   - package-ecosystem: "github-actions" # Also update Github actions
+    # - package-ecosystem: "maven"
+    #   directory: "/" # Location of package manifests
+    #   schedule:
+    #     interval: "weekly"
+    #   # wait after a new release till we create a PR, to reduce risk of pulling
+    #   # a compromised new version
+    #   cooldown:
+    #     default-days: 7
+    #     # Exclude our own repos from cooldown
+    #     # https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference#cooldown-
+    #     exclude:
+    #       - "org.jboss.da:*"
+    #       - "org.jboss.pnc*:*"        # match org.jboss.pnc:xyz and org.jboss.pnc.group:xyz
+    #       - "org.commonjava*:*"       # match org.commonjava:xyz and org.commonjava.group:xyz
+
     directory: "/"
     schedule:
       # Check for updates to GitHub Actions every week
@@ -66,5 +65,10 @@ updates:
     # a compromised new version
     cooldown:
       default-days: 7
+      # Exclude our own shared actions repo from cooldown
       exclude:
         - "project-ncl/shared-github-actions/*"
+    groups:
+      shared-github-actions:
+        patterns:
+          - "project-ncl/shared-github-actions/*"
