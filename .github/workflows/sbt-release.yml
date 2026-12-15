@@ -36,7 +36,7 @@ concurrency:
 
 jobs:
   call-sbt-release:
-    uses: project-ncl/shared-github-actions/.github/workflows/sbt-release.yml@af62bc3c8181df77581ddf64859f9bba9129fcad # main, includes setup-sbt v1.5.14 in sbt-release.yml and sbt-build
+    uses: project-ncl/shared-github-actions/.github/workflows/sbt-release.yml@fdb1cca052bd9378c4207921f86a86bee651e205 # main, includes setup-sbt v1.5.14 in sbt-release.yml and sbt-build
     with:
       project_name: "project-ncl/smeg"
       ref_to_release: ${{ inputs.ref_to_release }}
