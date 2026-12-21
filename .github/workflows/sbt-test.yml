@@ -1,0 +1,26 @@
+name: inspect-sbt-cache
+on:
+  push:
+    branches: [BR1]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - id: restore
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          key: setup-java-Linux-x64-sbt-481c74a5d6a907b08578de448fd3cd27ee5a983dd7b29e8929e0dc4034aa4b90
+          path: |
+            /home/runner/.ivy2/cache
+            /home/runner/.sbt
+            /home/runner/.cache/coursier
+            !/home/runner/.sbt/*.lock
+            !/home/runner/**/ivydata-*.properties
+      - if: steps.restore.outputs.cache-hit == 'true'
+        run: |
+          ls -la /home/runner/.sbt
+          if [ -f /home/runner/.sbt/.credentials ]; then
+            echo "FOUND .credentials"; sed -E 's/=.*/=<redacted>/' /home/runner/.sbt/.credentials
+          else echo "no .credentials"; fi
